@@ -2,7 +2,7 @@
 
 [Portfolio home](../README.md) · [Internal tools & automation](README.md)
 
-These are proposals and ideas. They are included to show how I frame operational problems and possible solutions; they have no claimed deployment or measured outcome.
+These proposals address work I have seen colleagues repeat across support tools. They have not been deployed, and no outcomes have been measured.
 
 ## Conversation workflow shortcuts
 
@@ -18,7 +18,7 @@ Put common actions in a small sidebar panel beside the active conversation, with
 
 ### Intended outcome
 
-Agents would complete routine actions with fewer clicks, see confirmation in the same panel, and have an action log for reviewing usage. The scope of each shortcut still needs to be checked against the platform's supported capabilities.
+Agents would complete routine actions with fewer clicks, see confirmation in the same panel, and have an action log for reviewing usage. Before building, I need to check which actions the platform supports.
 
 ## Connected bug escalation
 

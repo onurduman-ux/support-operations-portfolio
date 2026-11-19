@@ -4,7 +4,7 @@
 
 I design and run controlled experiments in customer-support automation. Each test needs a clear entry point, stable assignment, safe fallback behavior, reliable outcome data, and a decision rule agreed before results are reviewed.
 
-The examples below are generalised versions of real experiment designs. They explain the problem, assignment, workflow controls, and measurement plan. They do not claim that every design has launched or produced a result. The [overview](README.md#experiment-overview) carries the reported stage summary.
+These generalised designs describe the problem, group assignment, workflow controls, and measurement plan. Each experiment is at its own stage; the [overview](README.md#experiment-overview) lists reported statuses. Results are omitted.
 
 Company names, internal systems, ticket references, dates, volumes, links, and unpublished results have been removed.
 
@@ -23,7 +23,7 @@ I use the same lifecycle for each test:
 
 ## Measurement definitions
 
-These are general descriptions of measures used across the designs. Each experiment defines its eligible population and calculation contract before launch. Exact internal targets and calculation rules are intentionally omitted.
+These definitions explain the measures used in the designs. Each experiment specifies its eligible population and calculations before launch. Internal targets and calculation rules are omitted.
 
 - **Confirmed Resolution Rate (CRR):** Percentage of eligible conversations where the customer explicitly confirms that the issue was resolved.
 - **AI Resolution Rate:** Percentage of eligible conversations resolved by the AI assistant without a human handoff.
@@ -77,7 +77,7 @@ CRR tracks whether the customer explicitly confirmed a resolution. AI Resolution
 
 ### My contribution
 
-I defined the experiment entry point, assignment contract, control behavior, fallback rules, QA plan, and measurement framework. I also coordinated the backend connector changes and the support-side validation.
+I defined the experiment entry point, assignment rules, control behavior, fallback rules, QA plan, and measurement framework. I also coordinated the backend connector changes and the support-side validation.
 
 ## Experiment 2: Ask for context before human handoff
 
@@ -102,7 +102,7 @@ Test whether one qualifying question can recover enough context for the assistan
 - **Treatment:** Ask one clarifying question. If the customer explains the issue, continue with AI support. If the customer asks for a human again, escalate.
 - **Limit:** Ask at most one additional clarifying question. A renewed request for a human goes to an agent.
 
-The workflow stores both the original assignment and whether the treatment was delivered. Those fields are used for monitoring, but the official comparison keeps every valid original assignment.
+The workflow records both the original assignment and whether the treatment reached the customer. I use both for monitoring and keep every valid original assignment in the main comparison.
 
 ### Measurement
 
@@ -111,7 +111,7 @@ The workflow stores both the original assignment and whether the treatment was d
 - **Customer guardrails:** Positive CSAT Rate, Clarification Abandonment Rate, and High Customer Effort Rate.
 - **Operational diagnostics:** Treatment Delivery Rate, assignment balance, classification coverage, source freshness, and Unresolved Conversation Rate.
 
-The primary metric measures the change in recorded AI resolutions. Conversation review and the customer guardrails check whether that represents useful help rather than customer drop-off. Clarification Conversion Rate explains the mechanism. Human Handoff Rate and the insufficient-information classification show the effect on agent demand, while abandonment, CSAT, and effort measure the cost to the customer.
+The primary metric measures the change in recorded AI resolutions. Conversation review and the customer guardrails check whether that represents useful help rather than customer drop-off. Clarification Conversion Rate shows how often customers supplied a usable description. Human Handoff Rate and the insufficient-information classification show the effect on agent demand, while abandonment, CSAT, and effort measure the cost to the customer.
 
 ### Operational learning
 
@@ -153,13 +153,13 @@ The assignment is written before the conversation enters either route and is reu
 - **Supporting business metrics:** Mean Resolution Time, Post-Close Reply Rate, Positive CSAT Rate, and CSAT Response Rate.
 - **Operational diagnostics:** Assignment balance, Fallback Rate, Treatment Delivery Rate, missing-outcome rate, and data maturity.
 
-SLA Attainment Rate measures whether the timing change improves the operational target. Reopen and repeat-contact rates test whether faster closure creates more work later. Mean Resolution Time shows the direct timing effect but remains supporting because the treatment changes time mechanically.
+SLA Attainment Rate measures whether the timing change improves the operational target. Reopen and repeat-contact rates test whether faster closure creates more work later. Mean Resolution Time is a supporting measure because shortening the wait directly changes elapsed time.
 
-The primary outcome is expected to reach a usable sample sooner than the safety guardrails. The decision framework therefore allows a hold when the primary result is clear but safety remains inconclusive.
+The primary outcome may have enough observations before the guardrails do. In that case, the decision can stay on hold until there is enough evidence about possible harm.
 
 ### My contribution
 
-I designed the final-step randomization, safe fallback, persistent assignment fields, measurement contract, power analysis, and decision dashboard.
+I designed the final-step randomization, safe fallback, persistent assignment fields, measurement definitions, power analysis, and decision dashboard.
 
 ## Experiment 4: Local-time-aware closure
 
@@ -198,7 +198,7 @@ Mean Resolution Time captures the intended operational benefit. Reopen, repeat-c
 
 ### My contribution
 
-I defined the local-time rules, failure behavior, interruption requirements, QA matrix, measurement contract, and analysis plan.
+I defined the local-time rules, failure behavior, interruption requirements, QA matrix, measurement definitions, and analysis plan.
 
 ## Tools and methods
 

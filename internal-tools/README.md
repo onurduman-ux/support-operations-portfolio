@@ -2,9 +2,9 @@
 
 [Portfolio home](../README.md) · [Intercom Fin & AI support operations](../intercom-fin/README.md)
 
-I build tools for support agents and the teams they work with. These projects grew out of manual work, missed follow-up, fragmented case records, and questions colleagues could not answer reliably from the available tools.
+I build tools for support agents and the teams they work with. Colleagues were editing certificates by hand, reconstructing case histories, and searching through Slack and documentation for answers. These projects address that work.
 
-I plan the workflows, define the requirements and controls, test them with users, and stay involved after launch. I use AI-assisted coding for implementation. The case studies describe the tools, how they work, and where people still make the decisions.
+I plan the workflows, define the requirements and controls, and test them with users. I use AI-assisted coding for implementation and stay involved after launch to investigate failures and adjust the tools.
 
 ## Projects
 
@@ -14,7 +14,7 @@ I plan the workflows, define the requirements and controls, test them with users
 | [Product update monitoring](#product-update-monitoring) | Live | Collect relevant Slack discussions and summarise product updates |
 | [Data access request tracking](#data-access-request-tracking) | Live | Track ownership, deadlines, case history, and follow-up |
 | [Service credit conversion](#service-credit-conversion) | Live | Calculate transfers between different hourly rates |
-| [Outage coordination](#outage-coordination) | Live | Create incident records and send consistent updates |
+| [Outage coordination](#outage-coordination) | Live | Connect the support incident procedure, Intercom case handling, and Slack updates |
 | [Emergency case handover](#emergency-case-handover) | Live | Reassign work when an agent remains unavailable |
 | [Early outage signal detection](#early-outage-signal-detection) | Live | Flag possible incident patterns for people to review |
 | [Knowledge base assistant](#knowledge-base-assistant) | Internal pilot | Answer operational questions in Slack with cited sources |
@@ -23,14 +23,13 @@ I plan the workflows, define the requirements and controls, test them with users
 
 [Proposed projects and ideas](ideas.md) are documented separately.
 
-
 ## Certificate generation
 
 **Status: live.**
 
 Support agents used a shared Canva design to create certificates manually. They entered the learner's name, lesson total, subject, and date by hand, and could accidentally change or delete parts of the template. There was no structured request log or processing status. A business-support team also relied on agents to generate certificates for its learners.
 
-I planned the replacement workflow and used AI-assisted coding to implement it. I introduced it to management through a presentation before it was introduced to agents.
+I planned the replacement workflow and used AI-assisted coding to implement it. I presented it to management before it was introduced to agents.
 
 ### How it works
 
@@ -54,7 +53,6 @@ The workflow replaced manual Canva editing and generated 7,045 certificates over
 
 Tools: Google Forms, Google Sheets, Google Apps Script, Google Slides, Google Drive.
 
-
 ## Product update monitoring
 
 **Status: live.**
@@ -72,7 +70,6 @@ A scheduled Apps Script scans selected Slack channels for group mentions and tex
 The OpenAI API classifies whether the discussion contains a relevant product update. Relevant threads receive a summary of the change, expected behavior, and support guidance. Google Sheets stores the mention, timestamp, permalink, and summary. Saved checkpoints and duplicate checks limit repeat processing.
 
 Tools: Slack API, Google Apps Script, Google Sheets, OpenAI API.
-
 
 ## Data access request tracking
 
@@ -94,7 +91,6 @@ Tools: Google Apps Script, HTML Service, Google Sheets, Gmail, Slack API.
 
 I worked with Support, Legal, and Data to agree the process and document the handoffs. Legal review remains part of the process before customer responses.
 
-
 ## Service credit conversion
 
 **Status: live.**
@@ -111,12 +107,11 @@ I built an HTML interface backed by Google Apps Script. It accepts the original 
 
 Tools: Google Apps Script, HTML.
 
-
 ## Outage coordination
 
 **Status: live.**
 
-I connected incident intake, notifications, and resolution updates in one workflow.
+I designed the support team's outage procedure and built the automation for incident intake, notifications, and resolution updates.
 
 | Before | After |
 | --- | --- |
@@ -130,8 +125,13 @@ The Slack API posts detailed instructions and audience-specific summaries, then 
 
 The OpenAI API produces short summaries. Fallback logic allows the notification workflow to continue if summary generation fails.
 
-Tools: Slack Workflow Builder, Slack API, Google Sheets, Google Apps Script, HTML Service, OpenAI API.
+### Support process and Intercom
 
+Alongside the Slack automation, I designed the steps the support team follows during an outage. I introduced Intercom tracker tickets to group affected conversations and support bulk closure. Tagging and routing rules send any later customer reply to the appropriate inbox for follow-up.
+
+[Read about the Intercom workflow](../intercom-fin/README.md#incident-handling-in-intercom). Company-specific rules and configuration details are omitted.
+
+Tools: Intercom, Slack Workflow Builder, Slack API, Google Sheets, Google Apps Script, HTML Service, OpenAI API.
 
 ## Emergency case handover
 
@@ -153,7 +153,6 @@ Credentials are stored in Script Properties and excluded from logged payloads. A
 
 Tools: Slack, Zapier, Google Apps Script, Google Sheets, Intercom API, Slack API.
 
-
 ## Early outage signal detection
 
 **Status: live.**
@@ -170,10 +169,9 @@ A scheduled Apps Script reads new messages from a selected Slack channel. The Op
 
 For a flagged message, the script checks availability in Intercom, matches eligible agents to their Slack identities, and posts a thread reply mentioning them. Saved checkpoints limit repeat processing, and a lock prevents overlapping runs. Missing mappings are skipped.
 
-The classifier supplies a signal for review. The automation sends the notification; people determine whether an incident needs escalation.
+The automation sends a notification for people to review. They decide whether the issue needs escalation.
 
 Tools: Slack API, Google Apps Script, Google Sheets, OpenAI API, Intercom API.
-
 
 ## Knowledge base assistant
 
@@ -203,7 +201,6 @@ I noticed overlapping background jobs while the assistant was fetching full arti
 
 I added a script-level lock so duplicate executions exit safely. I also added stale-trigger cleanup, reconciliation between the sheet and its progress metadata, and a manual stop control. These changes prevented overlapping processing and made progress tracking more reliable.
 
-
 ## Product team finder
 
 **Status: pilot.**
@@ -212,7 +209,7 @@ I built a read-only Slack agent to help senior support staff identify the produc
 
 | Before | After in the pilot |
 | --- | --- |
-| Finding the right owner meant searching several pages or asking colleagues. Similar issues could be routed differently depending on who handled them. | A Slack assistant checks the support ownership map and related evidence, then suggests the responsible product team and its public internal channel. It gives a confidence level and asks for clarification when the evidence is incomplete. |
+| Finding the right owner meant searching several pages or asking colleagues. Similar issues could be routed differently depending on who handled them. | A Slack assistant checks the support ownership map and related evidence, then suggests the responsible product team and its designated Slack channel. It gives a confidence level and asks for clarification when the evidence is incomplete. |
 
 ### How I built it
 
@@ -222,14 +219,13 @@ Follow-up questions stay in the same Slack thread. The assistant can read the ap
 
 Tools: Cursor Agent SDK, Slack, Jira, Confluence.
 
-This is a working pilot. Broader rollout and usage measurement are still in progress.
-
+Broader rollout and usage measurement are still in progress.
 
 ## Shift swap validation
 
 **Status: working pilot.**
 
-The current version is a working pilot for workforce managers. I separated it from a broader workforce portal so the shift-swap process could be tested without waiting for the infrastructure needed for a larger product.
+I separated shift-swap validation from a broader workforce portal so managers could test it while the larger product waited for suitable infrastructure.
 
 | Before | After in the pilot |
 | --- | --- |
@@ -239,14 +235,13 @@ The current version is a working pilot for workforce managers. I separated it fr
 
 A Slack workflow records the request in Google Sheets. A domain-restricted Apps Script web app gives workforce managers a queue, history, search, rule results, and schedule previews.
 
-The tool maps each agent to their email, operational level, Slack identity, and scheduling profile. It checks same-level eligibility, consecutive working days, minimum rest, overnight leftovers, monthly freeze rules, and ramp-up status. Planned leave that fully covers customer time is excluded from working-day and rest calculations. Managers can still accept a request when a rule produces a warning; the tool shows the warning instead of making the decision for them.
+The tool matches staff records across scheduling and communication systems, then checks requests against agreed eligibility, rest, availability, and scheduling rules. Managers review the results and make the final decision, including whether to accept a request that carries a warning. Internal policy details are omitted.
 
 For an accepted request, the tool saves the existing schedules, applies the swap through the Assembled API, and restores the snapshot if the update fails. Both agents receive the decision by Slack direct message. Blocked requests remain visible in the manager queue instead of disappearing from the tool.
 
-The remaining gap is reliable start-date data for the three-month ramp-up check. A bulk update and a new-hire process are needed so a missing start date cannot be treated as a passed check. The broader agent self-service portal remains outside the current pilot.
+The new-staff eligibility check still needs reliable data before a wider rollout. Missing records need to remain unresolved checks, with a process to keep the data current. The broader agent self-service portal is outside this pilot.
 
 Tools: Slack Workflow Builder, Google Sheets, Google Apps Script, HTML Service, Assembled API, Slack API.
-
 
 ## Public-data note
 

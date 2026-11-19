@@ -1,15 +1,23 @@
 # Support Operations, Intercom Fin & Automation
 
-I'm Onur. My work at Preply has taken me from frontline support and senior escalations into customer-care AI tools. I investigate where support processes break down, build tools for the people doing the work, and check how those tools behave after launch.
+I'm Onur. I started in frontline support and later handled senior escalations. I now work on Intercom Fin, support workflows, and internal tools. Most of these projects began with a problem I saw while helping customers or colleagues.
+
+I co-own Intercom administration and configuration for Customer Care. I build Fin workflows and Procedures, design incident-handling processes, and evaluate changes through conversation review, reporting, and controlled experiments.
 
 This portfolio covers two parts of that work:
 
 | Area | What you'll find |
 | --- | --- |
-| [Intercom Fin & AI Support Operations](intercom-fin/README.md) | Conversation design, controlled experiments, AI evaluation, workflow QA, and SQL reporting |
+| [Intercom Fin & AI Support Operations](intercom-fin/README.md) | Intercom administration, Fin workflows and Procedures, incident handling, AI evaluation, and experiments |
 | [Internal Tools & Automation](internal-tools/README.md) | Live operational tools and AI assistants built with Apps Script, Slack, APIs, and Google Workspace |
 
 ## Selected work
+
+### Fin workflows and procedures
+
+**Ongoing platform work.** I create and adjust Fin workflows around the customer's journey, from the first question through resolution or handoff. I also create Fin Procedures that turn support processes into steps the AI can follow.
+
+[Read about my Intercom and Fin work](intercom-fin/README.md#intercom-administration-and-fin-configuration)
 
 ### AI support experiment system
 
@@ -37,7 +45,7 @@ This portfolio covers two parts of that work:
 
 ## My contribution
 
-I own process discovery, requirements, workflow design, testing, documentation, and follow-through after launch. I use AI-assisted coding for implementation and review the behaviour against the operational requirements. Where a change needs another team's work, such as a backend connector or a legal review, the case study identifies that boundary.
+I identify the problem, plan the workflow, and take it through testing, documentation, and use by the team. I use AI-assisted coding for implementation and check the result against the requirements. For work that crosses teams, I coordinate with engineers, Legal, Data, and the people using the tool.
 
 ## Other projects
 
@@ -50,7 +58,9 @@ More live workflows, pilots, and proposed tools:
 [Live case study](internal-tools/README.md#service-credit-conversion)
 
 ### Outage coordination
-[Live case study](internal-tools/README.md#outage-coordination)
+I designed the support team's outage procedure, including how agents use tracker tickets, close affected conversations in bulk, and handle later replies in Intercom. I also built the Slack notification integration.
+
+[Intercom process](intercom-fin/README.md#incident-handling-in-intercom) · [Slack automation](internal-tools/README.md#outage-coordination)
 
 ### Emergency case handover
 [Live case study](internal-tools/README.md#emergency-case-handover)
